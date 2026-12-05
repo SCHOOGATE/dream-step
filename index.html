@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DREAM STEP</title>
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-title" content="DREAM STEP">
+<meta name="application-name" content="DREAM STEP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+  :root{--navy:#1f3a5f;--gold:#f2a93b;--sky:#eaf2fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--sky);color:#223;line-height:1.7}
+  main{max-width:480px;margin:0 auto;padding:40px 20px 48px;text-align:center}
+  .logo{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 18px rgba(31,58,95,.25)}
+  h1{color:var(--navy);font-size:30px;letter-spacing:.06em;margin:18px 0 4px}
+  .lead{margin:0 0 28px;color:#456}
+  .go{display:block;background:var(--gold);color:var(--navy);font-weight:700;font-size:20px;text-decoration:none;padding:18px;border-radius:14px;box-shadow:0 4px 0 #c9862a}
+  .go:active{transform:translateY(3px);box-shadow:0 1px 0 #c9862a}
+  .note{font-size:13px;color:#567;margin:12px 0 32px}
+  .card{background:#fff;border-radius:14px;padding:18px 18px 8px;text-align:left;margin-bottom:16px}
+  .card h2{font-size:16px;color:var(--navy);margin:0 0 8px}
+  .card ol{margin:0 0 10px;padding-left:1.3em}
+  .card li{margin-bottom:4px}
+  .hide{display:none}
+  .small{font-size:13px;color:#567}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-512.png" alt="">
+  <h1>DREAM STEP</h1>
+  <p class="lead">夢を、3か月ずつの4ステップに。</p>
+
+  <a class="go" id="go" href="https://script.google.com/macros/s/AKfycbwfGxB9Jgz6FBqovEjTOF_XYEAPHjxb0Loi7iRf0O9_a8R9GY15j1W-SYyOUO8rcKkbhQ/exec">はじめる</a>
+  <p class="note">はじめての方は、Google のログインと「許可」の画面が出ます。<br>記録はあなた自身の Google ドライブだけに保存されます。</p>
+
+  <div class="card" id="android">
+    <h2>ホーム画面に追加（Android）</h2>
+    <ol>
+      <li>この画面のまま、右上の「︙」を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>「ショートカットを作成」→「追加」を押す</li>
+    </ol>
+  </div>
+  <div class="card" id="iphone">
+    <h2>ホーム画面に追加（iPhone）</h2>
+    <ol>
+      <li>Safari でこの画面を開く</li>
+      <li>下の「共有」ボタン（□に↑）を押す</li>
+      <li>「ホーム画面に追加」→「追加」を押す</li>
+    </ol>
+  </div>
+  <p class="small">ホーム画面のアイコンを押すとこの画面が開きます。「はじめる」でアプリへ進みます。</p>
+</main>
+<script>
+  // 使っている端末の手順だけを見せる（どちらか分からないときは両方）
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (ios) document.getElementById('android').className += ' hide';
+  if (android) document.getElementById('iphone').className += ' hide';
+</script>
+</body>
+</html>
